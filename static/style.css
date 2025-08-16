@@ -1,0 +1,33 @@
+.parking-lot-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+    gap: 10px;
+    padding: 20px;
+    background-color: #f2f2f2;
+    border-radius: 5px;
+}
+
+.parking-spot {
+    padding: 20px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    text-align: center;
+    font-weight: bold;
+}
+
+.parking-spot.free {
+    background-color: #c8e6c9; /* Light green */
+}
+
+.parking-spot.occupied {
+    background-color: #ffcdd2; /* Light red */
+}
+
+.parking-spot .spot-id {
+    font-size: 1.2em;
+}
+
+.parking-spot .vehicle-info {
+    font-size: 0.8em;
+    margin-top: 10px;
+}

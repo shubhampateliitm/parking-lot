@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Portal</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+</head>
+<body>
+    <div class="container-fluid">
+        <h1 class="mt-4">Admin Portal</h1>
+        <a href="/" class="btn btn-info mb-4">Main Page</a>
+        <div class="row">
+            <div class="col-md-12 mb-4">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">Total Revenue</h5>
+                        <p class="card-text display-4">${{ "%.2f"|format(total_revenue) }}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6">
+                <h2>Parking Spots</h2>
+                <table class="table table-striped">
+                    <thead class="thead-dark">
+                        <tr>
+                            <th>ID</th>
+                            <th>Type</th>
+                            <th>Is Free?</th>
+                            <th>Vehicle License Plate</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for spot in spots %}
+                        <tr>
+                            <td>{{ spot.id }}</td>
+                            <td>{{ spot.spot_type }}</td>
+                            <td>{{ spot.is_free }}</td>
+                            <td>{{ spot.vehicle_license_plate or 'N/A' }}</td>
+                            <td><button class="btn btn-danger btn-sm" onclick="removeSpot({{ spot.id }})">Remove</button></td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+                <div class="card mt-4">
+                    <div class="card-body">
+                        <h5 class="card-title">Add Parking Spot</h5>
+                        <div class="form-group">
+                            <label for="spot-type">Spot Type</label>
+                            <select class="form-control" id="spot-type">
+                                <option value="Compact">Compact</option>
+                                <option value="Large">Large</option>
+                                <option value="MotorCycleSpot">Motorcycle</option>
+                                <option value="Handicapped">Handicapped</option>
+                            </select>
+                        </div>
+                        <button class="btn btn-primary" onclick="addSpot()">Add Spot</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <h2>Tickets</h2>
+                <table class="table table-striped">
+                    <thead class="thead-dark">
+                        <tr>
+                            <th>Ticket No.</th>
+                            <th>License Plate</th>
+                            <th>Entry Time</th>
+                            <th>Exit Time</th>
+                            <th>Amount</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for ticket in tickets %}
+                        <tr>
+                            <td>{{ ticket.ticket_no }}</td>
+                            <td>{{ ticket.license_plate }}</td>
+                            <td>{{ ticket.entry_time | format_time }}</td>
+                            <td>{{ ticket.exit_time | format_time if ticket.exit_time else 'N/A' }}</td>
+                            <td>${{ "%.2f"|format(ticket.amount) if ticket.amount else 'N/A' }}</td>
+                            <td>{{ ticket.status }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+    <script>
+        function addSpot() {
+            const spotType = $('#spot-type').val();
+            $.ajax({
+                url: '/api/spots',
+                type: 'POST',
+                contentType: 'application/json',
+                data: JSON.stringify({ spot_type: spotType }),
+                success: function(response) {
+                    alert(response.message);
+                    location.reload();
+                },
+                error: function(xhr) {
+                    alert('Error: ' + xhr.responseJSON.error);
+                }
+            });
+        }
+
+        function removeSpot(spotId) {
+            $.ajax({
+                url: `/api/spots/${spotId}`,
+                type: 'DELETE',
+                success: function(response) {
+                    alert(response.message);
+                    location.reload();
+                },
+                error: function(xhr) {
+                    alert('Error: ' + xhr.responseJSON.error);
+                }
+            });
+        }
+    </script>
+</body>
+</html>
