@@ -189,6 +189,7 @@ This directory contains the Flask Blueprints:
 
 -   Python 3.8+
 -   pip (Python package installer)
+-   Docker (for containerized deployment)
 
 ### Installation
 
@@ -198,7 +199,7 @@ This directory contains the Flask Blueprints:
     cd design_a_parkinglot
     ```
 
-2.  **Create and activate a virtual environment (recommended):**
+2.  **Create and activate a virtual environment (recommended for local development):**
     ```bash
     python3 -m venv venv
     # On macOS/Linux:
@@ -209,10 +210,12 @@ This directory contains the Flask Blueprints:
 
 3.  **Install dependencies:**
     ```bash
-    pip install Flask Flask-SQLAlchemy
+    pip install -r requirements.txt
     ```
 
 ### Running the Application
+
+#### Locally (using Python)
 
 To start the Flask development server:
 
@@ -222,14 +225,29 @@ python3 app.py
 
 The application will be accessible at `http://127.0.0.1:5000/`.
 
+#### Using Docker
+
+1.  **Build the Docker image:**
+    ```bash
+    docker build -t parking-lot-system .
+    ```
+
+2.  **Run the Docker container:**
+    ```bash
+    docker run -p 5000:5000 parking-lot-system
+    ```
+
+    The application will be accessible at `http://localhost:5000/`.
+
 ### Using the Application
 
--   **Main UI:** Access the main parking lot interface at `http://127.0.0.1:5000/`. Here you can simulate vehicles entering and exiting, and view the real-time status of parking spots.
--   **Admin Portal:** Access the administrative interface at `http://127.0.0.1:5000/admin`. From here, you can:
+-   **Main UI:** Access the main parking lot interface at `http://127.0.0.1:5000/` (or `http://localhost:5000/` if using Docker). Here you can simulate vehicles entering and exiting, and view the real-time status of parking spots.
+-   **Admin Portal:** Access the administrative interface at `http://127.0.0.1:5000/admin` (or `http://localhost:5000/admin` if using Docker). From here, you can:
     -   Add new parking spots (Compact, Large, Motorcycle, Handicapped).
     -   Remove existing parking spots.
     -   View the complete state of the `spots` and `tickets` tables in the database.
+    -   View the total revenue collected.
 
 ### Database
 
-The application uses SQLite for data storage. The database file (`parking_lot.db`) will be created automatically in the project root directory when you run `app.py` for the first time.
+The application uses SQLite for data storage. The database file (`parking_lot.db`) will be created automatically in the project root directory when you run `app.py` for the first time (or inside the Docker container's `/app` directory).
